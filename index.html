@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="shortcut icon" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
+    <title>Healthcare Dashboard</title>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo">
+        <img src="TestLogo.svg" class="logo-icon" alt="Tech Care logo">
+      </div>
+
+      <ul class="nav-links">
+        <li><button class="nav-item" type="button"><img src="home_FILL0_wght300_GRAD0_opsz24.svg" class="icon" alt="">Overview</button></li>
+        <li><button class="nav-item active" type="button"><img src="group_FILL0_wght300_GRAD0_opsz24.svg" class="icon" alt="">Patients</button></li>
+        <li><button class="nav-item" type="button"><img src="calendar_today_FILL0_wght300_GRAD0_opsz24.svg" class="icon" alt="">Schedule</button></li>
+        <li><button class="nav-item" type="button"><img src="chat_bubble_FILL0_wght300_GRAD0_opsz24.svg" class="icon" alt="">Message</button></li>
+        <li><button class="nav-item" type="button"><img src="credit_card_FILL0_wght300_GRAD0_opsz24.svg" class="icon" alt="">Transactions</button></li>
+      </ul>
+
+      <div class="profile">
+        <img id="headerProfileImage" src="https://randomuser.me/api/portraits/men/75.jpg" alt="Doctor profile">
+        <div>
+          <p class="name">Dr. Jose Simmons</p>
+          <span class="role">General Practitioner</span>
+        </div>
+        <button class="top-icon-btn" type="button" aria-label="Settings">⚙</button>
+        <button class="top-icon-btn more" type="button" aria-label="More options">⋮</button>
+      </div>
+    </nav>
+
+    <!-- LAYOUT -->
+    <div class="container">
+      <aside class="sidebar" aria-label="Patients list">
+        <div class="sidebar-header">
+          <h2>Patients</h2>
+          <span class="search-icon" aria-hidden="true">🔍</span>
+        </div>
+
+        <div class="patient-list" aria-live="polite"></div>
+      </aside>
+
+      <main class="main">
+        <section class="panel diagnosis-panel">
+          <h1>Diagnosis History</h1>
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3>Blood Pressure</h3>
+              <span>Last 6 months</span>
+            </div>
+            <canvas id="bpChart" aria-label="Blood pressure chart" role="img"></canvas>
+          </div>
+
+          <section class="cards">
+            <article class="card metric respiratory">
+              <div class="metric-icon">🫁</div>
+              <p>Respiratory Rate</p>
+              <h4 id="respiratoryRateValue">-- bpm</h4>
+              <span id="respiratoryRateLevel">--</span>
+            </article>
+            <article class="card metric temperature">
+              <div class="metric-icon">🌡️</div>
+              <p>Temperature</p>
+              <h4 id="temperatureValue">-- °F</h4>
+              <span id="temperatureLevel">--</span>
+            </article>
+            <article class="card metric heart">
+              <div class="metric-icon">❤️</div>
+              <p>Heart Rate</p>
+              <h4 id="heartRateValue">-- bpm</h4>
+              <span id="heartRateLevel">--</span>
+            </article>
+          </section>
+        </section>
+
+        <section class="panel list-panel">
+          <h2>Diagnostic List</h2>
+          <div id="diagnosticList" class="diagnostic-list"></div>
+        </section>
+      </main>
+
+      <aside class="right-column" aria-label="Patient details">
+        <section class="panel profile-panel">
+          <img id="profilePicture" class="profile-photo" src="BirthIcon.svg" alt="Patient profile">
+          <h2 id="patientName">Jessica Taylor</h2>
+
+          <div class="profile-details">
+            <p><strong>Date Of Birth</strong><span id="dateOfBirth">--</span></p>
+            <p><strong>Gender</strong><span id="gender">--</span></p>
+            <p><strong>Contact Info.</strong><span id="phoneNumber">--</span></p>
+            <p><strong>Emergency Contacts</strong><span id="emergencyContact">--</span></p>
+            <p><strong>Insurance Provider</strong><span id="insuranceType">--</span></p>
+          </div>
+
+          <button class="info-btn" type="button">Show All Information</button>
+        </section>
+
+        <section class="panel labs-panel">
+          <h2>Lab Results</h2>
+          <ul id="labResults" class="lab-results"></ul>
+        </section>
+      </aside>
+    </div>
+  </body>
+</html>
